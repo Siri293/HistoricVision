@@ -216,3 +216,50 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# ==================================================
+# HistoricVision Project
+# ==================================================
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Trained AI model weights
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# HistoricVision generated embeddings
+knowledge/embeddings/
+
+# Qdrant local database/storage
+qdrant_storage/
+storage/
+
+# Uploaded / temporary images
+uploads/
+temp/
+tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code local settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.logdatabase/*.db

@@ -1,0 +1,55 @@
+[
+  {
+    "model_label": "Ajanta Caves",
+    "title": "Ajanta Caves",
+
+    "country": "India",
+    "state": "Maharashtra",
+    "city": "Chhatrapati Sambhajinagar",
+
+    "latitude": 20.5519,
+    "longitude": 75.7033,
+
+    "builder": "Satavahana and Vakataka Dynasties",
+    "year_built": "2nd century BCE - 480 CE",
+    "architecture": "Rock-cut Buddhist Architecture",
+
+    "dynasty": "Vakataka",
+    "religion": "Buddhism",
+
+    "unesco": true,
+    "unesco_year": 1983,
+
+    "opening_time": "09:00 AM",
+    "closing_time": "05:00 PM",
+    "closed_on": "Monday",
+
+    "entry_fee_indian": "₹40",
+    "entry_fee_foreigner": "₹600",
+
+    "visit_duration": "2-3 Hours",
+    "best_time": "November to March",
+
+    "summary": "Ajanta Caves are a UNESCO World Heritage Site consisting of 30 ancient Buddhist rock-cut cave monuments renowned for murals and sculptures.",
+
+    "history": "The caves were excavated between the 2nd century BCE and 480 CE under the Satavahana and Vakataka dynasties. They served as monasteries and prayer halls for Buddhist monks.",
+
+    "interesting_facts": [
+      "Contains some of the world's oldest surviving Buddhist paintings.",
+      "Rediscovered in 1819 by a British officer.",
+      "UNESCO World Heritage Site."
+    ],
+
+    "nearby_places": [
+      "Ellora Caves",
+      "Daulatabad Fort",
+      "Bibi Ka Maqbara"
+    ],
+
+    "nearest_airport": "Aurangabad Airport",
+
+    "nearest_station": "Jalgaon Railway Station",
+
+    "official_website": "https://asi.nic.in"
+  }
+]
