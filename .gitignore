@@ -263,3 +263,4 @@ Thumbs.db
 
 # Logs
 *.logdatabase/*.db
+database/
