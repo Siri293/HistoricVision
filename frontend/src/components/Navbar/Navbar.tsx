@@ -1,22 +1,30 @@
+import { Link } from "react-router-dom";
+
 export default function Navbar() {
   return (
-    <nav className="bg-white shadow-md">
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm border-b">
 
-      <div className="max-w-7xl mx-auto px-8 py-5 flex justify-between">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-5">
 
-        <h1 className="text-3xl font-bold text-blue-900">
-
-            🏛 HistoricVision
-
+        <h1 className="text-3xl font-bold text-blue-600">
+          HistoricVision AI
         </h1>
 
-        <div className="space-x-8">
+        <div className="flex gap-8 text-lg">
 
-          <button>Home</button>
+          <Link to="/home">Home</Link>
 
-          <button>About</button>
+          <Link to="/explore">Explore</Link>
 
-          <button>Features</button>
+          <Link to="/prediction">Prediction</Link>
+
+          <Link to="/chat">AI Chat</Link>
+
+          <Link to="/nearby">Nearby</Link>
+
+          <Link to="/planner">Planner</Link>
+
+          <Link to="/profile">Profile</Link>
 
         </div>
 

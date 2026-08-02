@@ -1,65 +1,81 @@
-import SectionCard from "../Common/SectionCard";
+import { useState } from "react";
 
-interface Props {
-  preview: string;
-  onImageSelect: (file: File) => void;
-  onPredict: () => void;
-  loading: boolean;
-}
+import UploadButton from "./UploadButton";
+import ImagePreview from "./ImagePreview";
 
-export default function UploadCard({
-  preview,
-  onImageSelect,
-  onPredict,
-  loading,
-}: Props) {
-  return (
-    <SectionCard title="📷 Upload Monument">
-      <div className="space-y-6">
-        {/* Image Preview */}
-        <div className="h-80 rounded-2xl border-2 border-dashed border-blue-400 overflow-hidden flex items-center justify-center bg-gray-50">
-          {preview ? (
-            <img
-              src={preview}
-              alt="Preview"
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="text-center">
-              <div className="text-6xl">📸</div>
+import api from "../../services/api";
 
-              <p className="mt-4 text-gray-500">
-                No Image Selected
-              </p>
+import PredictionResult from "../prediction/PredictionResult";
 
-              <p className="text-sm text-gray-400 mt-2">
-                JPG, JPEG or PNG
-              </p>
-            </div>
-          )}
-        </div>
+import type { PredictionResponse } from "../../types/prediction";
 
-        {/* File Input */}
-        <input
-          type="file"
-          accept="image/*"
-          className="w-full border rounded-lg p-3"
-          onChange={(e) => {
-            if (e.target.files && e.target.files.length > 0) {
-              onImageSelect(e.target.files[0]);
-            }
-          }}
-        />
+export default function UploadCard() {
 
-        {/* Predict Button */}
-        <button
-          onClick={onPredict}
-          disabled={loading}
-          className="w-full bg-blue-700 text-white py-3 rounded-xl font-semibold hover:bg-blue-800 transition disabled:bg-gray-400 disabled:cursor-not-allowed"
-        >
-          {loading ? "Predicting..." : "Predict Monument"}
-        </button>
-      </div>
-    </SectionCard>
-  );
+  const [file, setFile] = useState<File | null>(null);
+
+  const [preview, setPreview] = useState("");
+
+  const [prediction, setPrediction] =
+    useState<PredictionResponse | null>(null);
+
+  async function analyzeImage() {
+
+    if (!file) return;
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    const response = await api.post(
+      "/predict",
+      formData,
+      {
+        headers: {
+          "Content-Type":"multipart/form-data"
+        }
+      }
+    );
+
+    setPrediction(response.data);
+
+  }
+
+  function handleImage(file: File){
+
+    setFile(file);
+
+    setPreview(URL.createObjectURL(file));
+
+  }
+
+  return(
+
+<div>
+
+<ImagePreview image={preview}/>
+
+<div className="mt-6">
+
+<UploadButton onSelect={handleImage}/>
+
+</div>
+
+<button
+
+onClick={analyzeImage}
+
+className="w-full mt-6 bg-blue-600 text-white rounded-xl py-4"
+
+>
+
+Analyze Image
+
+</button>
+
+<PredictionResult prediction={prediction}/>
+
+</div>
+
+)
+
 }

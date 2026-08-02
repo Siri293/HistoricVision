@@ -1,15 +1,12 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #f8f6f2;
-  font-family: Inter, sans-serif;
+  margin: 0;
+  background: #FDFBF6;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
 }

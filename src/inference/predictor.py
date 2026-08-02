@@ -13,12 +13,13 @@ import torch
 from PIL import Image
 import torchvision.transforms as transforms
 
+from src.api import monument
 from src.models.vit_model import HistoricVisionModel
 from src.utils.config import DEVICE
 from src.services.metadata_service import get_metadata
 from src.llm.historicvision_agent import HistoricVisionAgent
-
-
+from src.services.wikipedia_service import get_monument_info
+from src.services.context_service import set_current_monument
 # ==========================================================
 # Project Paths
 # ==========================================================
@@ -129,6 +130,8 @@ def predict_image(image_path: str):
     best_prediction = predictions[0]
 
     monument = best_prediction["monument"]
+    set_current_monument(monument)
+    wikipedia = get_monument_info(monument)
 
     confidence = best_prediction["confidence"]
 
@@ -176,19 +179,14 @@ def predict_image(image_path: str):
     # ======================================================
 
     return {
-
     "monument": monument,
-
     "confidence": confidence / 100,
-
     "metadata": metadata,
-
     "ai_response": ai_response["answer"],
-
     "sources": ai_response["sources"],
+    "top_predictions": predictions,
 
-    "top_predictions": predictions
-
+    "wikipedia": wikipedia
 }
 
 
